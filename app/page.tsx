@@ -1,18 +1,10 @@
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  Camera,
-  Music2,
-  Send,
-  Sparkles,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Starfield } from "@/components/starfield";
 import { SolarSystem } from "@/components/solar-system";
 import { SiteNav } from "@/components/site-nav";
 import Link from "next/link";
-import { text } from "stream/consumers";
-import link from "next/link";
 
 export default function Page() {
   return (
@@ -36,64 +28,75 @@ export default function Page() {
       <section className="relative mx-auto flex min-h-svh max-w-6xl flex-col items-center gap-12 px-6 py-16 lg:flex-row lg:justify-between lg:gap-8 lg:py-0">
         {/* Text block */}
         <div className="order-2 max-w-xl text-center lg:order-1 lg:text-left">
-          <div className="mb-6 flex flex-col items-center gap-3 lg:items-start">
+          <div className="mb-6 flex flex-col items-center gap-4 lg:items-start">
             <p className="font-display text-sm font-semibold tracking-[0.2em] text-white/80 uppercase">
-              Айбек Сейтжан
+              Айбек Сейтжан · Full Stack Developer
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-white/70 backdrop-blur">
-              <Sparkles
-                className="h-3.5 w-3.5 text-yellow-300"
-                aria-hidden="true"
-              />
-              Full Stack Developer
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-4 py-1.5 text-sm text-emerald-100/80 backdrop-blur">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Открыт к новым проектам
             </div>
           </div>
 
-          <h1 className="text-balance font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Создаю сайты и веб-сервисы,{" "}
             <span
               className="bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  "linear-gradient(120deg, #fde68a 0%, #60a5fa 45%, #c084fc 100%)",
+                  "linear-gradient(120deg, #fde68a 0%, #60a5fa 55%, #c084fc 100%)",
               }}
             >
-              Создаю современные сайты и веб-сервисы для вашего бизнеса
+              которые работают на бизнес
             </span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-md text-pretty text-base leading-relaxed text-white/60 lg:mx-0 lg:text-lg">
-            Разрабатываю быстрые сайты, интернет-магазины и Telegram-ботов,
-            которые помогают автоматизировать работу и привлекать клиентов.
-            Делаю под ключ: от идеи до запуска.
+            Быстрые сайты, интернет-магазины и Telegram-боты, которые
+            автоматизируют работу и приводят клиентов. Делаю под ключ: от идеи
+            до запуска.
           </p>
 
-          <div className="mt-8 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 mx-auto md:max-w-none md:flex-row md:items-center md:w-auto md:gap-4">
-            <Button
-              asChild
-              size="lg"
-              className="group h-11 w-full bg-yellow-400 text-black hover:bg-yellow-300 md:w-auto"
-            >
-              <Link
-                href="/projects"
-                className="flex items-center justify-center gap-2"
+          <ul
+            aria-label="Технологии"
+            className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start"
+          >
+            {["Next.js", "Laravel", "Vue", "Node.js", "MySQL"].map((tech) => (
+              <li
+                key={tech}
+                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/60"
               >
-                Мои работы
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-11 w-full border-white/15 bg-white/5 text-white hover:bg-white/10 md:w-auto"
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mx-auto mt-8 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 md:mx-0 md:max-w-none md:flex-row md:items-center md:gap-4 lg:justify-start">
+            <Link
+              href="/projects"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "group h-11 w-full gap-2 bg-yellow-400 text-black shadow-lg shadow-yellow-400/20 hover:bg-yellow-300 md:w-auto",
+              )}
             >
-              <Link
-                href="/resume"
-                className="flex items-center justify-center gap-2"
-              >
-                Посмотреть резюме
-              </Link>
-            </Button>
+              Мои работы
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              href="/resume"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "h-11 w-full border-white/15 bg-white/5 text-white hover:bg-white/10 md:w-auto",
+              )}
+            >
+              Посмотреть резюме
+            </Link>
           </div>
         </div>
 
