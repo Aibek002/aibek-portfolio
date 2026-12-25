@@ -22,18 +22,9 @@ export const rootMetadata: Metadata = {
   generator: 'v0.app',
   icons: {
     icon: [
-      {
-        url: '/favicon-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/favicon-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/favicon-32x32.png',
-        type: 'image/svg+xml',
-      },
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+      { url: '/icon-192x192.png', type: 'image/png', sizes: '192x192' },
     ],
     apple: '/apple-icon.png',
   },
