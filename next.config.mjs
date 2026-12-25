@@ -8,7 +8,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/', destination: '/ru', permanent: true },
-      { source: '/:page(projects|blog|resume)', destination: '/ru/:page', permanent: true },
+      { source: '/:page(services|projects|blog|resume)', destination: '/ru/:page', permanent: true },
     ]
   },
   typescript: {

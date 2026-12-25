@@ -5,13 +5,15 @@ import { Starfield } from "@/components/starfield";
 import { FlyingCode } from "@/components/flying-code";
 import { SolarSystem } from "@/components/solar-system";
 import { SiteNav } from "@/components/site-nav";
+import { ServiceCard } from "@/components/service-card";
 import { StructuredData } from "@/components/structured-data";
 import { getDictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/locales";
+import { services } from "@/lib/services";
 import Link from "next/link";
 
 export function HomePage({ locale }: { locale: Locale }) {
-  const { name, home, nav } = getDictionary(locale);
+  const { name, home, nav, services: text } = getDictionary(locale);
 
   return (
     <main
@@ -109,6 +111,17 @@ export function HomePage({ locale }: { locale: Locale }) {
         {/* Solar system animation */}
         <div className="order-1 w-full lg:order-2 lg:flex-1">
           <SolarSystem locale={locale} />
+        </div>
+      </section>
+
+      <section className="relative mx-auto max-w-6xl px-6 pb-20">
+        <h2 className="font-display text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">
+          {text.title}
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {services.map((service) => (
+            <ServiceCard key={service.slug} service={service} locale={locale} heading="h3" />
+          ))}
         </div>
       </section>
 

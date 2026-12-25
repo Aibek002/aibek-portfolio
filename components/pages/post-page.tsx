@@ -1,9 +1,10 @@
 import Link from 'next/link'
-import { ArrowLeft, Clock3, Send } from 'lucide-react'
+import { ArrowLeft, Clock3 } from 'lucide-react'
 import { PostCard } from '@/components/post-card'
 import { SpaceShell } from '@/components/space-shell'
 import { Starfield } from '@/components/starfield'
 import { PostStructuredData } from '@/components/structured-data'
+import { TelegramCta } from '@/components/telegram-cta'
 import { getDictionary } from '@/lib/i18n'
 import { localePath, type Locale } from '@/lib/locales'
 import { formatPostDate, posts, readingMinutes } from '@/lib/posts'
@@ -57,18 +58,7 @@ export function PostPage({ post, locale }: { post: Post; locale: Locale }) {
             ))}
           </div>
 
-          <aside className="mt-14 rounded-3xl border border-yellow-300/20 bg-yellow-300/[0.06] p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-semibold text-white">{blog.ctaTitle}</h2>
-            <p className="mt-3 leading-7 text-white/65">{blog.ctaText}</p>
-            <a
-              href="https://t.me/aswebtech"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-yellow-400 px-5 text-sm font-medium text-black transition-colors hover:bg-yellow-300"
-            >
-              <Send className="size-4" aria-hidden="true" /> {blog.ctaButton}
-            </a>
-          </aside>
+          <TelegramCta title={blog.ctaTitle} text={blog.ctaText} button={blog.ctaButton} />
         </article>
 
         <section className="mx-auto mt-16 max-w-3xl">

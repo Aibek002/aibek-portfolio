@@ -3,11 +3,13 @@ import { getDictionary } from './i18n'
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from './locales'
 import { postPath } from './posts'
 import type { Post } from './posts/types'
+import { servicePath } from './services'
+import type { Service } from './services/types'
 
 export const SITE_URL = 'https://www.aswebtech.online'
 
 /** Every public page, without the language prefix. */
-export const PAGES = { home: '/', projects: '/projects', blog: '/blog', resume: '/resume' } as const
+export const PAGES = { home: '/', services: '/services', projects: '/projects', blog: '/blog', resume: '/resume' } as const
 export type PageKey = keyof typeof PAGES
 
 const OG_LOCALES: Record<Locale, string> = { ru: 'ru_KZ', kk: 'kk_KZ', en: 'en_US' }
@@ -74,4 +76,8 @@ export function postMetadata(locale: Locale, post: Post) {
     description: excerpt,
     publishedTime: post.date,
   })
+}
+
+export function serviceMetadata(locale: Locale, { slug, text }: Service) {
+  return buildMetadata(locale, { path: servicePath(slug), ...text[locale].seo })
 }

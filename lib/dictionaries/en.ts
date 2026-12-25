@@ -6,12 +6,11 @@ export const en: Dictionary = {
   jobTitle: 'Full-stack developer',
   city: 'Almaty',
   country: 'Kazakhstan',
-  services: ['Website development', 'Online store development', 'Telegram bot development'],
-  servicesTitle: 'Services',
   previewAlt: 'Web development in Almaty — Aibek Seitzhan',
   backHome: 'Back to home',
   nav: {
     home: 'Home',
+    services: 'Services',
     blog: 'Blog',
     projects: 'Projects',
     resume: 'Résumé',
@@ -24,6 +23,11 @@ export const en: Dictionary = {
     close: 'Close menu',
   },
   seo: {
+    services: {
+      title: 'Services: Websites, Online Stores, Telegram Bots — Almaty',
+      description:
+        'Custom websites, online stores and Telegram bots in Almaty. What each service includes, what affects the price and how the work goes.',
+    },
     home: {
       title: 'Web Development in Almaty, Kazakhstan — Aibek Seitzhan',
       description:
@@ -57,6 +61,32 @@ export const en: Dictionary = {
     planetsLabel: 'Projects shown as planets of a solar system',
     openSite: 'open website',
     aboutProject: 'more about the project',
+  },
+  services: {
+    eyebrow: 'Services',
+    title: 'How I can help your business',
+    lead: 'Choose a service to see what it includes, what affects the price and how we will work together.',
+    all: 'All services',
+    more: 'Learn more',
+    order: 'Discuss on Telegram',
+    suitsFor: 'Who it is for',
+    included: 'What is included',
+    priceTitle: 'What affects the price',
+    priceFrom: 'from {price}',
+    priceOnRequest: 'Price on request',
+    priceNote: 'We agree on the cost and timeline before work starts, once the scope is clear.',
+    processTitle: 'How the work goes',
+    steps: [
+      { title: 'We discuss the task', text: 'You tell me about your business and goal, I ask questions and suggest a solution.' },
+      { title: 'We agree on scope and price', text: 'We settle what will be done, how long it takes and what it costs.' },
+      { title: 'I design and build', text: 'I show you work in progress, so you can request changes in time.' },
+      { title: 'We review and launch', text: 'We check the finished work together, then I publish it and explain how to use it.' },
+    ],
+    exampleTitle: 'Example of my work',
+    faqTitle: 'Common questions',
+    otherTitle: 'Other services',
+    ctaTitle: 'Tell me about your task',
+    ctaText: 'Send a couple of sentences on Telegram: what you do and what you need. I will clarify the details and tell you the cost.',
   },
   projects: {
     eyebrow: 'Selected projects',

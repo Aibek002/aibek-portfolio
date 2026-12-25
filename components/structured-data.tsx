@@ -2,9 +2,12 @@ import { getDictionary } from '@/lib/i18n'
 import type { Locale } from '@/lib/locales'
 import { postPath } from '@/lib/posts'
 import type { Post } from '@/lib/posts/types'
+import { servicePath, services } from '@/lib/services'
+import type { Service } from '@/lib/services/types'
 import { SITE_URL, absoluteUrl, previewImage } from '@/lib/site'
 
 const personId = `${SITE_URL}/#person`
+const businessId = `${SITE_URL}/#service`
 
 function buildData(locale: Locale) {
   const text = getDictionary(locale)
@@ -35,7 +38,7 @@ function buildData(locale: Locale) {
       },
       {
         '@type': 'ProfessionalService',
-        '@id': `${SITE_URL}/#service`,
+        '@id': businessId,
         name: text.siteName,
         url: absoluteUrl(locale, '/'),
         image: previewImage(locale),
@@ -45,10 +48,10 @@ function buildData(locale: Locale) {
         areaServed: { '@type': 'Country', name: text.country },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: text.servicesTitle,
-          itemListElement: text.services.map((name) => ({
+          name: text.nav.services,
+          itemListElement: services.map((service) => ({
             '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name },
+            itemOffered: { '@type': 'Service', name: service.text[locale].name, url: absoluteUrl(locale, servicePath(service.slug)) },
           })),
         },
       },
@@ -65,6 +68,13 @@ function JsonLd({ data }: { data: object }) {
   )
 }
 
+function breadcrumbs(crumbs: { name: string; item: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+  }
+}
+
 /** Tells search engines who runs the site and which services are offered. */
 export function StructuredData({ locale }: { locale: Locale }) {
   return <JsonLd data={buildData(locale)} />
@@ -75,11 +85,6 @@ export function PostStructuredData({ post, locale }: { post: Post; locale: Local
   const { name, nav } = getDictionary(locale)
   const { title, excerpt } = post.text[locale]
   const url = absoluteUrl(locale, postPath(post.slug))
-  const crumbs = [
-    { name: nav.home, item: absoluteUrl(locale, '/') },
-    { name: nav.blog, item: absoluteUrl(locale, '/blog') },
-    { name: title, item: url },
-  ]
   return (
     <JsonLd
       data={{
@@ -95,10 +100,43 @@ export function PostStructuredData({ post, locale }: { post: Post; locale: Local
             image: previewImage(locale),
             author: { '@type': 'Person', '@id': personId, name, url: absoluteUrl(locale, '/') },
           },
+          breadcrumbs([
+            { name: nav.home, item: absoluteUrl(locale, '/') },
+            { name: nav.blog, item: absoluteUrl(locale, '/blog') },
+            { name: title, item: url },
+          ]),
+        ],
+      }}
+    />
+  )
+}
+
+/** Describes one service; the price is included once it is set. */
+export function ServiceStructuredData({ service, locale }: { service: Service; locale: Locale }) {
+  const { nav, siteName, country } = getDictionary(locale)
+  const { name, seo } = service.text[locale]
+  const url = absoluteUrl(locale, servicePath(service.slug))
+  return (
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@graph': [
           {
-            '@type': 'BreadcrumbList',
-            itemListElement: crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+            '@type': 'Service',
+            name,
+            description: seo.description,
+            url,
+            provider: { '@type': 'ProfessionalService', '@id': businessId, name: siteName, url: absoluteUrl(locale, '/') },
+            areaServed: { '@type': 'Country', name: country },
+            ...(service.priceFrom && {
+              offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: service.priceFrom, priceCurrency: 'KZT' } },
+            }),
           },
+          breadcrumbs([
+            { name: nav.home, item: absoluteUrl(locale, '/') },
+            { name: nav.services, item: absoluteUrl(locale, '/services') },
+            { name, item: url },
+          ]),
         ],
       }}
     />
