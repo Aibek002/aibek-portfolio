@@ -187,9 +187,50 @@
   animation: twinkle 4s ease-in-out infinite;
 }
 
+/* Solar system: --orbit-time and --orbit-delay are set per planet. */
+.orbit-spin,
+.orbit-counter {
+  animation: spin var(--orbit-time) linear var(--orbit-delay) infinite;
+}
+
+.orbit-counter {
+  animation-direction: reverse;
+}
+
+.label-spin {
+  animation: spin 20s linear var(--label-delay) infinite reverse;
+}
+
+/* Hold the planets still while one is hovered or focused, so it can be clicked. */
+.solar-system:has(a:hover, a:focus-visible) :is(.orbit-spin, .orbit-counter) {
+  animation-play-state: paused;
+}
+
+@keyframes corona {
+  from {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.sun-corona {
+  animation: corona 5s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-twinkle,
   [class*='animate-[spin'] {
     animation: none !important;
+  }
+
+  .orbit-spin,
+  .orbit-counter,
+  .label-spin,
+  .sun-corona {
+    animation-play-state: paused;
   }
 }
