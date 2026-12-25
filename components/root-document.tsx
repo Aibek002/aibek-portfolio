@@ -1,24 +1,24 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Space_Grotesk, Inter } from 'next/font/google'
-import './globals.css'
+import type { Locale } from '@/lib/locales'
+import { SITE_URL } from '@/lib/site'
+import '@/app/globals.css'
 
 const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin', 'cyrillic'],
+  subsets: ['latin'],
   variable: '--font-space-grotesk',
   display: 'swap',
 })
 
 const inter = Inter({
-  subsets: ['latin', 'cyrillic'],
+  subsets: ['latin', 'cyrillic', 'cyrillic-ext'],
   variable: '--font-inter',
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: 'Backend & AI Developer — Портфолио',
-  description:
-    'Создаю бэкенд на Node.js и ИИ-решения. Премиальное портфолио веб-разработчика в космическом стиле.',
+export const rootMetadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   generator: 'v0.app',
   icons: {
     icon: [
@@ -39,19 +39,16 @@ export const metadata: Metadata = {
   },
 }
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   colorScheme: 'dark',
   themeColor: '#020205',
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+/** The <html> shell shared by the Russian and the prefixed root layouts. */
+export function RootDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
     <html
-      lang="ru"
+      lang={locale}
       className={`dark ${spaceGrotesk.variable} ${inter.variable}`}
       style={{ backgroundColor: '#020205' }}
     >

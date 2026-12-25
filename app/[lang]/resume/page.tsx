@@ -1,0 +1,13 @@
+import { ResumePage } from '@/components/pages/resume-page'
+import type { Locale } from '@/lib/locales'
+import { pageMetadata } from '@/lib/site'
+
+type Props = { params: Promise<{ lang: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  return pageMetadata((await params).lang as Locale, 'resume')
+}
+
+export default async function Page({ params }: Props) {
+  return <ResumePage locale={(await params).lang as Locale} />
+}

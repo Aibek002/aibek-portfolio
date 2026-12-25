@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { getDictionary } from '@/lib/i18n'
+import { localePath, type Locale } from '@/lib/locales'
 import { projects, type Project } from '@/lib/projects'
 
 /** Seconds for one revolution. Shared by all planets, so their labels never collide. */
@@ -85,15 +87,18 @@ function RingHalf({ front }: { front?: boolean }) {
   )
 }
 
-function ProjectPlanet({ project, look, id }: { project: Project; look: PlanetLook; id: string }) {
+type ProjectPlanetProps = { project: Project; look: PlanetLook; id: string; locale: Locale }
+
+function ProjectPlanet({ project, look, id, locale }: ProjectPlanetProps) {
+  const { home } = getDictionary(locale)
   const { radius, colors, accent, surface, hasRing } = look
   const external = Boolean(project.url)
 
   return (
     <a
-      href={project.url ?? '/projects'}
+      href={project.url ?? localePath(locale, '/projects')}
       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-      aria-label={`${project.title} — ${external ? 'открыть сайт' : 'подробнее о проекте'}`}
+      aria-label={`${project.title} — ${external ? home.openSite : home.aboutProject}`}
       className="group pointer-events-auto relative block size-[max(96px,26cqw)] rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/60"
     >
       <span className="absolute inset-0 block transition-transform duration-500 group-hover:scale-110">
@@ -168,13 +173,13 @@ function ProjectPlanet({ project, look, id }: { project: Project; look: PlanetLo
   )
 }
 
-export function SolarSystem() {
+export function SolarSystem({ locale }: { locale: Locale }) {
   const step = projects.length > 1 ? (OUTER_ORBIT - INNER_ORBIT) / (projects.length - 1) : 0
 
   return (
     <div
       role="group"
-      aria-label="Проекты в виде планет Солнечной системы"
+      aria-label={getDictionary(locale).home.planetsLabel}
       className="solar-system @container relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[460px] lg:max-w-[580px]"
     >
       {/* Sun */}
@@ -224,7 +229,7 @@ export function SolarSystem() {
                 }}
               />
               <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-                <ProjectPlanet project={project} look={look} id={`planet-${i}`} />
+                <ProjectPlanet project={project} look={look} id={`planet-${i}`} locale={locale} />
               </div>
             </div>
           </div>
