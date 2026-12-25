@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Starfield } from "@/components/starfield";
+import { FlyingCode } from "@/components/flying-code";
 import { SolarSystem } from "@/components/solar-system";
 import { SiteNav } from "@/components/site-nav";
 import Link from "next/link";
@@ -13,6 +14,7 @@ export default function Page() {
       style={{ backgroundColor: "#020205" }}
     >
       <Starfield />
+      <FlyingCode />
       <SiteNav />
 
       {/* Soft nebula gradient wash */}
