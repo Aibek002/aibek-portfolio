@@ -10,7 +10,7 @@ export const telegramBot: Service = {
       lead: 'Клиент пишет вечером или в выходной и сразу получает ответ. Бот примет заявку, запишет на удобное время и ответит на частые вопросы, пока вы заняты делом.',
       summary: 'Отвечает сразу, принимает заявки и записывает клиентов, даже когда вы заняты.',
       seo: {
-        title: 'Разработка Telegram-бота на заказ в Алматы — Айбек Сейтжан',
+        title: 'Разработка Telegram-бота на заказ в Казахстане — Айбек Сейтжан',
         description: 'Telegram-бот для бизнеса на заказ: заявки, запись, напоминания, ответы на вопросы. Что входит в работу, от чего зависит цена и как начать.',
       },
       suitsFor: ['клиенты долго ждут ответа и уходят к тем, кто ответил быстрее', 'запись ведётся в тетради или переписке, и в ней легко запутаться', 'вы или сотрудники каждый день отвечаете на одни и те же вопросы'],
@@ -28,7 +28,7 @@ export const telegramBot: Service = {
       lead: 'Клиент кешке немесе демалыс күні жазса да, бірден жауап алады. Сіз іспен айналысып жүргенде бот өтінім қабылдап, ыңғайлы уақытқа жазып, жиі сұрақтарға жауап береді.',
       summary: 'Сіз бос емес кезде де бірден жауап беріп, өтінім қабылдап, клиенттерді жазады.',
       seo: {
-        title: 'Алматыда Telegram-бот жасау, тапсырыс беру — Айбек Сейтжан',
+        title: 'Қазақстанда Telegram-бот жасау, тапсырыс беру — Айбек Сейтжан',
         description: 'Бизнеске арналған Telegram-бот жасау: өтінімдер, жазылу, еске салу, сұрақтарға жауап. Жұмысқа не кіреді, баға неге байланысты және қалай бастау керек.',
       },
       suitsFor: ['клиенттер жауапты ұзақ күтіп, тезірек жауап бергенге кетіп қалады', 'жазылу дәптерде немесе хат алмасуда жүреді, одан шатасу оңай', 'сіз немесе қызметкерлер күн сайын бірдей сұрақтарға жауап бересіздер'],
@@ -46,7 +46,7 @@ export const telegramBot: Service = {
       lead: 'A customer writes in the evening or at the weekend and gets a reply right away. The bot takes requests, books a convenient time and answers common questions while you get on with your work.',
       summary: 'Replies at once, takes requests and books customers, even when you are busy.',
       seo: {
-        title: 'Telegram Bot Development in Almaty — Aibek Seitzhan',
+        title: 'Telegram Bot Development in Kazakhstan — Aibek Seitzhan',
         description: 'Custom Telegram bots for business: requests, bookings, reminders and answers. What is included, what affects the price and how to start.',
       },
       suitsFor: ['customers wait too long for a reply and go to whoever answered first', 'bookings live in a notebook or chat history, where it is easy to get lost', 'you or your staff answer the same questions every day'],

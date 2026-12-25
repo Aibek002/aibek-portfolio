@@ -6,8 +6,9 @@ export const en: Dictionary = {
   jobTitle: 'Full-stack developer',
   city: 'Almaty',
   country: 'Kazakhstan',
-  previewAlt: 'Web development in Almaty — Aibek Seitzhan',
+  previewAlt: 'Web development across Kazakhstan — Aibek Seitzhan',
   backHome: 'Back to home',
+  reviewsTitle: 'What clients say',
   nav: {
     home: 'Home',
     services: 'Services',
@@ -50,14 +51,14 @@ export const en: Dictionary = {
   },
   seo: {
     services: {
-      title: 'Services: Websites, Online Stores, Telegram Bots — Almaty',
+      title: 'Services: Websites, Online Stores, Telegram Bots — Kazakhstan',
       description:
-        'A custom website, online store or Telegram bot in Almaty. See what you get, what affects the price and how we go from idea to launch.',
+        'A custom website, online store or Telegram bot for businesses in Almaty, Astana, Shymkent and all of Kazakhstan. See what you get and what affects the price.',
     },
     home: {
-      title: 'Web Development in Almaty, Kazakhstan — Aibek Seitzhan',
+      title: 'Web Development in Kazakhstan — Aibek Seitzhan',
       description:
-        'Web development in Almaty: websites, online stores and Telegram bots that work for your business day and night. Tell me about your idea.',
+        'Websites, online stores and Telegram bots for businesses in Almaty, Astana, Shymkent and all of Kazakhstan. Tell me about your idea.',
     },
     projects: {
       title: 'Website and Web Service Portfolio — Aibek Seitzhan',
@@ -79,7 +80,7 @@ export const en: Dictionary = {
     status: 'Open to new projects',
     title: 'A website that keeps working',
     titleAccent: 'even while you rest',
-    lead: 'It tells people about you, answers their questions and takes enquiries at any hour. Websites, online stores and Telegram bots built in Almaty, from your idea to launch.',
+    lead: 'It tells people about you, answers their questions and takes enquiries at any hour. Websites, online stores and Telegram bots for clients all over Kazakhstan, from your idea to launch.',
     stackLabel: 'Technologies',
     work: 'See my work',
     resume: 'View résumé',

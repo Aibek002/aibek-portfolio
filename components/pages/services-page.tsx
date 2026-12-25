@@ -1,3 +1,4 @@
+import { Reviews } from '@/components/reviews'
 import { ServiceCard } from '@/components/service-card'
 import { ServiceProcess } from '@/components/service-process'
 import { SpaceShell } from '@/components/space-shell'
@@ -25,6 +26,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
           ))}
         </div>
         <ServiceProcess text={text} />
+        <Reviews locale={locale} className="mt-16" />
         <TelegramCta title={text.ctaTitle} text={text.ctaText} button={text.order} />
       </div>
     </SpaceShell>

@@ -7,12 +7,12 @@ export const website: Service = {
   text: {
     ru: {
       name: 'Создание сайта',
-      title: 'Сайт для бизнеса в Алматы, который работает на вас',
+      title: 'Сайт на заказ по всему Казахстану, который работает на ваш бизнес',
       lead: 'Первое впечатление о компании часто складывается по сайту. Сделаю его таким, чтобы клиент сразу понял, почему стоит выбрать вас, и легко оставил заявку.',
       summary: 'Покажет вашу компанию с лучшей стороны и поможет клиенту сделать первый шаг.',
       seo: {
-        title: 'Заказать сайт в Алматы: лендинг, сайт компании — Айбек Сейтжан',
-        description: 'Сайт для бизнеса на заказ в Алматы: лендинг, сайт компании или каталог. Что входит в работу, от чего зависит цена и как проходит разработка.',
+        title: 'Заказать сайт в Казахстане: лендинг, сайт компании — Айбек Сейтжан',
+        description: 'Сайт для бизнеса на заказ по всему Казахстану: лендинг, сайт компании или каталог. Что входит в работу, от чего зависит цена и как проходит разработка.',
       },
       suitsFor: ['клиенты спрашивают, есть ли у вас сайт, а показать нечего', 'сайт есть, но он устарел, медленно открывается или неудобен на телефоне', 'вы готовы запустить рекламу, но вести людей пока некуда'],
       included: ['понятная структура страниц и помощь с текстами', 'дизайн, в котором узнают именно вашу компанию', 'удобный просмотр на телефоне, планшете и компьютере', 'форма заявки или кнопка мессенджера, чтобы написать вам было просто', 'заголовки, описания и карта сайта, чтобы поисковики поняли, о чём вы', 'подключение домена и запуск, чтобы вам не разбираться в технике'],
@@ -25,12 +25,12 @@ export const website: Service = {
     },
     kk: {
       name: 'Сайт жасау',
-      title: 'Алматыда сіз үшін жұмыс істейтін бизнес-сайт жасау',
+      title: 'Қазақстан бойынша бизнесіңіз үшін жұмыс істейтін сайт жасау',
       lead: 'Компания туралы алғашқы әсер көбіне сайттан басталады. Клиент неге сізді таңдау керегін бірден түсініп, өтінімді оңай қалдыратын сайт жасаймын.',
       summary: 'Компанияңызды ең жақсы қырынан көрсетіп, клиентке алғашқы қадам жасауға көмектеседі.',
       seo: {
-        title: 'Алматыда сайтқа тапсырыс беру: лендинг, компания сайты — Айбек Сейтжан',
-        description: 'Алматыда бизнеске арналған сайт жасау: лендинг, компания сайты немесе каталог. Жұмысқа не кіреді, баға неге байланысты және әзірлеу қалай өтеді.',
+        title: 'Қазақстанда сайтқа тапсырыс беру: лендинг, компания сайты — Айбек Сейтжан',
+        description: 'Бүкіл Қазақстан бойынша бизнеске арналған сайт жасау: лендинг, компания сайты немесе каталог. Жұмысқа не кіреді, баға неге байланысты және әзірлеу қалай өтеді.',
       },
       suitsFor: ['клиенттер сайтыңыз бар ма деп сұрайды, ал көрсететін ештеңе жоқ', 'сайт бар, бірақ ескірген, баяу ашылады немесе телефонда ыңғайсыз', 'жарнама қосуға дайынсыз, бірақ адамдарды бағыттайтын жер жоқ'],
       included: ['беттердің түсінікті құрылымы және мәтінге көмек', 'дәл сіздің компанияңызды танытатын дизайн', 'телефонда, планшетте және компьютерде ыңғайлы көрініс', 'сізге оңай жазу үшін өтінім формасы немесе мессенджер батырмасы', 'іздеу жүйелері сізді түсінуі үшін тақырыптар, сипаттамалар және сайт картасы', 'техникасын ойламауыңыз үшін доменді қосу және іске қосу'],
@@ -43,12 +43,12 @@ export const website: Service = {
     },
     en: {
       name: 'Website development',
-      title: 'A business website in Almaty that works for you',
+      title: 'A business website that works for you, anywhere in Kazakhstan',
       lead: 'People often form their first impression of a company from its website. I will build yours so that customers quickly see why to choose you and can easily get in touch.',
       summary: 'Shows your company at its best and helps customers take the first step.',
       seo: {
-        title: 'Order a Business Website in Almaty — Aibek Seitzhan',
-        description: 'Custom business websites in Almaty: landing pages, company sites and catalogues. What is included, what affects the price and how the work goes.',
+        title: 'Order a Business Website in Kazakhstan — Aibek Seitzhan',
+        description: 'Custom business websites across Kazakhstan: landing pages, company sites and catalogues. What is included, what affects the price and how the work goes.',
       },
       suitsFor: ['customers ask whether you have a website, and there is nothing to show', 'you have a site, but it is outdated, slow or awkward on a phone', 'you are ready to advertise, but have nowhere to send people'],
       included: ['a clear page structure and help with the copy', 'a design people will recognise as yours', 'comfortable viewing on phone, tablet and desktop', 'an enquiry form or messenger button, so contacting you is easy', 'titles, descriptions and a sitemap, so search engines understand what you do', 'domain setup and launch, so you do not have to deal with the technical side'],

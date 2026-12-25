@@ -5,6 +5,7 @@ import { Starfield } from "@/components/starfield";
 import { FlyingCode } from "@/components/flying-code";
 import { SolarSystem } from "@/components/solar-system";
 import { SiteNav } from "@/components/site-nav";
+import { Reviews } from "@/components/reviews";
 import { ServiceCard } from "@/components/service-card";
 import { StructuredData } from "@/components/structured-data";
 import { getDictionary, getNavText } from "@/lib/i18n";
@@ -124,6 +125,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      <Reviews locale={locale} className="relative mx-auto max-w-6xl px-6 pb-20" />
 
       <footer className="relative mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-6 text-sm text-white/45 sm:flex-row">
         <p>{name} · asweb.tech</p>
