@@ -4,10 +4,11 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, Menu, Orbit, X } from 'lucide-react'
 import { LanguageSwitcher } from '@/components/language-switcher'
-import type { Dictionary } from '@/lib/dictionaries/ru'
+import { OrderDialog } from '@/components/order-dialog'
+import type { NavText } from '@/lib/i18n'
 import { localePath, type Locale } from '@/lib/locales'
 
-export function SiteNav({ locale, nav }: { locale: Locale; nav: Dictionary['nav'] }) {
+export function SiteNav({ locale, nav, order }: { locale: Locale } & NavText) {
   const links = [
     { href: localePath(locale, '/'), label: nav.home },
     { href: localePath(locale, '/services'), label: nav.services },
@@ -16,6 +17,7 @@ export function SiteNav({ locale, nav }: { locale: Locale; nav: Dictionary['nav'
     { href: localePath(locale, '/resume'), label: nav.resume },
   ]
   const [isOpen, setIsOpen] = useState(false)
+  const [isOrdering, setIsOrdering] = useState(false)
 
   return (
     <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6 sm:py-6">
@@ -50,7 +52,7 @@ export function SiteNav({ locale, nav }: { locale: Locale; nav: Dictionary['nav'
           <Link
             key={link.href}
             href={link.href}
-            className="rounded-full px-3 py-2 text-xs text-white/60 transition-all duration-300 hover:bg-white/10 hover:text-white sm:px-4 sm:text-sm"
+            className="rounded-full px-3 py-2 text-xs text-white/60 transition-all duration-300 hover:bg-white/10 hover:text-white sm:text-sm xl:px-4"
           >
             {link.label}
           </Link>
@@ -58,9 +60,14 @@ export function SiteNav({ locale, nav }: { locale: Locale; nav: Dictionary['nav'
       </nav>
 
       <div className="flex items-center gap-3 lg:gap-5">
-        <Link href={localePath(locale, '/projects')} className="hidden items-center gap-1 text-sm text-white/55 transition-colors hover:text-yellow-200 xl:flex">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setIsOrdering(true)}
+          className="hidden cursor-pointer items-center gap-1 text-sm whitespace-nowrap text-white/55 transition-colors hover:text-yellow-200 lg:flex"
+        >
           {nav.start} <ArrowUpRight aria-hidden="true" className="size-4" />
-        </Link>
+        </button>
         <LanguageSwitcher locale={locale} label={nav.languageLabel} />
         <button
           type="button"
@@ -89,7 +96,20 @@ export function SiteNav({ locale, nav }: { locale: Locale; nav: Dictionary['nav'
             {link.label}
           </Link>
         ))}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setIsOpen(false)
+            setIsOrdering(true)
+          }}
+          className="mt-2 flex h-11 w-full cursor-pointer items-center justify-center gap-1 rounded-xl bg-yellow-400 text-sm font-medium text-black transition-colors hover:bg-yellow-300"
+        >
+          {nav.start} <ArrowUpRight aria-hidden="true" className="size-4" />
+        </button>
       </nav>
+
+      <OrderDialog open={isOrdering} onOpenChange={setIsOrdering} locale={locale} text={order} />
     </header>
   )
 }

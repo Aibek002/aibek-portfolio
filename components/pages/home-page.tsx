@@ -7,7 +7,7 @@ import { SolarSystem } from "@/components/solar-system";
 import { SiteNav } from "@/components/site-nav";
 import { ServiceCard } from "@/components/service-card";
 import { StructuredData } from "@/components/structured-data";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, getNavText } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/locales";
 import { services } from "@/lib/services";
 import Link from "next/link";
@@ -23,7 +23,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <StructuredData locale={locale} />
       <Starfield />
       <FlyingCode />
-      <SiteNav locale={locale} nav={nav} />
+      <SiteNav locale={locale} {...getNavText(locale)} />
 
       {/* Soft nebula gradient wash */}
       <div
