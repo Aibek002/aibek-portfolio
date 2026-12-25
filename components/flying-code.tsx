@@ -2,35 +2,56 @@
 
 import { useEffect, useRef } from 'react'
 
-const SNIPPETS = [
-  'const app = next()',
-  '<Component />',
-  'npm run dev',
-  'SELECT * FROM users',
-  'await fetch(url)',
-  'Route::get()',
-  '=> {}',
-  'git push',
-  'useState()',
-  '{ ...props }',
-  'v-model="site"',
-  'return true',
-  'bot.on("message")',
-  '</div>',
-  'if (idea) build()',
-  'import React',
-  'php artisan serve',
-  '200 OK',
-  'async () => {}',
-  '[1, 2, 3].map()',
-  'npm install',
-  'JOIN orders ON id',
-]
+const GLYPHS = ['{', '}', '<', '>', '/', ';', '(', ')', '[', ']', '=', '+', '*', '#', '$', '&', '0', '1', '=>', '</', '&&', '::', 'if', 'fn']
+/** A particle goes through these colours as it ages: white-hot at the cursor, then teal. */
+const COLORS = ['#ffffff', '#c9fff4', '#5eead4', '#2dd4a7', '#138a72']
+const GLYPH_SIZE = 10
+const CELL = 20
 
-const COLORS = ['#fde68a', '#60a5fa', '#c084fc', '#6ee7b7']
-const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
+/** Distance along the cursor's path between two glyphs, px. */
+const GLYPH_STEP = 5
+/** Dust specks released together with every glyph. */
+const DUST_PER_GLYPH = 4
+const MAX_PARTICLES = 3200
 
-/** Code snippets that drift through space and fly after the mouse cursor. */
+type Particle = {
+  /** Index in GLYPHS, or -1 for a speck of dust. */
+  glyph: number
+  x: number
+  y: number
+  vx: number
+  vy: number
+  size: number
+  angle: number
+  spin: number
+  /** Personal drift that spreads the old end of the trail into a cloud. */
+  driftX: number
+  driftY: number
+  age: number
+  life: number
+}
+
+/** Draws every glyph in every colour once, so that frames only have to copy images. */
+function createAtlas(dpr: number) {
+  const atlas = document.createElement('canvas')
+  atlas.width = GLYPHS.length * CELL * dpr
+  atlas.height = COLORS.length * CELL * dpr
+  const ctx = atlas.getContext('2d')
+  if (!ctx) return null
+  ctx.scale(dpr, dpr)
+  ctx.font = `700 ${GLYPH_SIZE}px ui-monospace, Menlo, Consolas, monospace`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  COLORS.forEach((color, row) => {
+    ctx.fillStyle = color
+    ctx.shadowColor = color
+    ctx.shadowBlur = 3 * dpr
+    GLYPHS.forEach((glyph, col) => ctx.fillText(glyph, (col + 0.5) * CELL, (row + 0.5) * CELL))
+  })
+  return atlas
+}
+
+/** A trail of tiny code symbols behind the cursor that crumbles into glowing dust. */
 export function FlyingCode() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -38,9 +59,15 @@ export function FlyingCode() {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
+    const dpr = Math.min(Math.ceil(window.devicePixelRatio || 1), 2)
+    const atlas = createAtlas(dpr)
+    if (!atlas) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const mouse = { x: 0, y: 0, active: false }
+    /** Where the trail has been drawn up to. */
+    const tail = { x: 0, y: 0 }
+    let particles: Particle[] = []
     let width = 0
     let height = 0
     let frame = 0
@@ -48,129 +75,133 @@ export function FlyingCode() {
     let time = 0
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = window.innerWidth
       height = window.innerHeight
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
-    resize()
 
-    const count = width < 640 ? 10 : SNIPPETS.length
-    const particles = SNIPPETS.slice(0, count).map((text, i) => {
+    const emit = (x: number, y: number, vx: number, vy: number, glyph: number) => {
+      const isDust = glyph < 0
+      const spread = isDust ? 5 : 1.5
+      const kick = isDust ? 16 : 6
+      const drift = Math.random() * (isDust ? 75 : 40)
       const heading = Math.random() * Math.PI * 2
-      const speed = 12 + Math.random() * 16
-      return {
-        text,
-        color: COLORS[i % COLORS.length],
-        size: 12 + (i % 3) * 2,
-        alpha: 0.3 + (i % 4) * 0.08,
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: 0,
-        vy: 0,
-        driftX: Math.cos(heading) * speed,
-        driftY: Math.sin(heading) * speed,
-        // Place in the swarm around the cursor; outer snippets lag behind more.
-        angle: i * GOLDEN_ANGLE,
-        radius: 70 + 230 * Math.sqrt(i / count),
-        pull: 9 - 6 * (i / count),
-      }
-    })
+      particles.push({
+        glyph,
+        x: x + (Math.random() - 0.5) * spread,
+        y: y + (Math.random() - 0.5) * spread,
+        vx: vx + (Math.random() - 0.5) * kick,
+        vy: vy + (Math.random() - 0.5) * kick,
+        size: isDust ? 0.7 + Math.random() * 0.9 : 0.55 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 3,
+        driftX: Math.cos(heading) * drift,
+        driftY: Math.sin(heading) * drift,
+        age: 0,
+        life: (isDust ? 1.8 : 1.2) + Math.random() * 1.7,
+      })
+    }
 
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height)
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      for (const p of particles) {
-        ctx.save()
-        ctx.translate(p.x, p.y)
-        // Lean into the direction of flight.
-        ctx.rotate(Math.max(-0.35, Math.min(0.35, p.vx * 0.0008)))
-        ctx.globalAlpha = p.alpha
-        ctx.fillStyle = p.color
-        ctx.font = `${p.size}px ui-monospace, Menlo, Consolas, monospace`
-        ctx.fillText(p.text, 0, 0)
-        ctx.restore()
+    /** Fills the path the cursor has covered since the previous frame. */
+    const extendTrail = (dt: number) => {
+      const dx = mouse.x - tail.x
+      const dy = mouse.y - tail.y
+      const steps = Math.floor(Math.hypot(dx, dy) / GLYPH_STEP)
+      if (steps === 0) return
+      // The trail inherits a little of the cursor's speed.
+      const inherit = 0.03 / Math.max(dt, 0.008)
+      const vx = Math.max(-40, Math.min(40, dx * inherit))
+      const vy = Math.max(-40, Math.min(40, dy * inherit))
+      for (let i = 1; i <= steps && particles.length < MAX_PARTICLES; i++) {
+        const x = tail.x + (dx * i) / steps
+        const y = tail.y + (dy * i) / steps
+        emit(x, y, vx, vy, Math.floor(Math.random() * GLYPHS.length))
+        for (let d = 0; d < DUST_PER_GLYPH; d++) emit(x, y, vx, vy, -1)
       }
+      tail.x = mouse.x
+      tail.y = mouse.y
     }
 
     const tick = (now: number) => {
-      // Clamp so a background tab doesn't cause a jump on return.
       const dt = Math.min((now - last) / 1000, 0.05)
       last = now
       time += dt
+      if (mouse.active) extendTrail(dt)
 
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.globalAlpha = 1
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.globalCompositeOperation = 'lighter'
+
+      particles = particles.filter((p) => (p.age += dt) < p.life)
+      const drag = Math.exp(-1.6 * dt)
       for (const p of particles) {
-        let ax: number
-        let ay: number
-        if (mouse.active) {
-          const angle = p.angle + time * 0.25
-          const targetX = mouse.x + Math.cos(angle) * p.radius
-          const targetY = mouse.y + Math.sin(angle) * p.radius * 0.75
-          // Damped spring towards the snippet's place in the swarm.
-          const damping = 1.7 * Math.sqrt(p.pull)
-          ax = (targetX - p.x) * p.pull - p.vx * damping
-          ay = (targetY - p.y) * p.pull - p.vy * damping
-        } else {
-          ax = (p.driftX - p.vx) * 1.5
-          ay = (p.driftY - p.vy) * 1.5
-        }
-        p.vx += ax * dt
-        p.vy += ay * dt
+        const progress = p.age / p.life
+        // Swirling currents: weak next to the cursor, stronger as the trail falls apart.
+        const flow =
+          Math.sin(p.x * 0.021 + time * 0.7) * 2.2 +
+          Math.cos(p.y * 0.024 - time * 0.6) * 2.2 +
+          Math.sin((p.x + p.y) * 0.055 + time) * 1.4
+        const decay = Math.min(p.age * 1.1, 1)
+        const force = 120 * decay * (p.glyph < 0 ? 1.25 : 0.85)
+        p.vx = (p.vx + (Math.cos(flow) * force + p.driftX * decay) * dt) * drag
+        p.vy = (p.vy + (Math.sin(flow) * force + p.driftY * decay - 14) * dt) * drag
         p.x += p.vx * dt
         p.y += p.vy * dt
 
-        if (!mouse.active) {
-          const margin = 100
-          if (p.x < -margin) p.x = width + margin
-          else if (p.x > width + margin) p.x = -margin
-          if (p.y < -margin) p.y = height + margin
-          else if (p.y > height + margin) p.y = -margin
+        const row = Math.min(Math.floor(progress * 1.5 * COLORS.length), COLORS.length - 1)
+        ctx.globalAlpha = progress < 0.3 ? 1 : ((1 - progress) / 0.7) ** 1.3
+        if (p.glyph < 0) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+          ctx.fillStyle = COLORS[row]
+          ctx.fillRect(p.x, p.y, p.size, p.size)
+        } else {
+          const angle = p.angle + p.spin * p.age
+          const scale = p.size * (1 - 0.35 * progress) * dpr
+          const cos = Math.cos(angle) * scale
+          const sin = Math.sin(angle) * scale
+          ctx.setTransform(cos, sin, -sin, cos, p.x * dpr, p.y * dpr)
+          const cell = CELL * dpr
+          ctx.drawImage(atlas, p.glyph * cell, row * cell, cell, cell, -CELL / 2, -CELL / 2, CELL, CELL)
         }
       }
+      ctx.globalCompositeOperation = 'source-over'
 
-      draw()
-      frame = requestAnimationFrame(tick)
-    }
-
-    const start = () => {
-      cancelAnimationFrame(frame)
-      if (reducedMotion.matches) {
-        draw()
-        return
-      }
-      last = performance.now()
-      frame = requestAnimationFrame(tick)
+      // Sleep once the trail is gone; the next mouse move wakes the loop up.
+      frame = particles.length > 0 ? requestAnimationFrame(tick) : 0
     }
 
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return
+      if (event.pointerType === 'touch' || reducedMotion.matches) return
+      if (!mouse.active) {
+        tail.x = event.clientX
+        tail.y = event.clientY
+      }
       mouse.x = event.clientX
       mouse.y = event.clientY
       mouse.active = true
+      if (!frame) {
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
     }
     const onPointerLeave = () => {
       mouse.active = false
     }
-    const onResize = () => {
-      resize()
-      draw()
-    }
 
-    start()
+    resize()
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
-    window.addEventListener('resize', onResize)
-    reducedMotion.addEventListener('change', start)
+    window.addEventListener('resize', resize)
+    reducedMotion.addEventListener('change', onPointerLeave)
 
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', onPointerMove)
       document.documentElement.removeEventListener('pointerleave', onPointerLeave)
-      window.removeEventListener('resize', onResize)
-      reducedMotion.removeEventListener('change', start)
+      window.removeEventListener('resize', resize)
+      reducedMotion.removeEventListener('change', onPointerLeave)
     }
   }, [])
 
@@ -178,7 +209,7 @@ export function FlyingCode() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 h-full w-full"
+      className="pointer-events-none fixed inset-0 z-30 h-full w-full"
     />
   )
 }

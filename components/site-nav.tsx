@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, Menu, Orbit, X } from 'lucide-react'
+import { FlyingCode } from '@/components/flying-code'
 
 const links = [
   { href: '/', label: 'Главная' },
@@ -93,6 +94,7 @@ export function SpaceShell({ children }: { children: React.ReactNode }) {
   return (
     <main className="relative min-h-svh overflow-hidden bg-[#020205] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(1000px_500px_at_80%_10%,rgba(37,99,235,0.12),transparent_60%),radial-gradient(800px_500px_at_10%_90%,rgba(147,51,234,0.1),transparent_60%)]" />
+      <FlyingCode />
       <SiteNav />
       <div className="relative z-10">{children}</div>
     </main>
