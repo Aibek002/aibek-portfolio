@@ -6,15 +6,15 @@ export const website: Service = {
   text: {
     ru: {
       name: 'Создание сайта',
-      title: 'Сайт для бизнеса в Алматы на заказ',
-      lead: 'Сделаю сайт, который понятно рассказывает о вашей компании, быстро открывается на телефоне и ведёт посетителя к заявке.',
-      summary: 'Лендинг, сайт компании или каталог: быстрый, удобный на телефоне и готовый к поиску.',
+      title: 'Сайт для бизнеса в Алматы, который работает на вас',
+      lead: 'Первое впечатление о компании часто складывается по сайту. Сделаю его таким, чтобы клиент сразу понял, почему стоит выбрать вас, и легко оставил заявку.',
+      summary: 'Покажет вашу компанию с лучшей стороны и поможет клиенту сделать первый шаг.',
       seo: {
         title: 'Заказать сайт в Алматы: лендинг, сайт компании — Айбек Сейтжан',
         description: 'Сайт для бизнеса на заказ в Алматы: лендинг, сайт компании или каталог. Что входит в работу, от чего зависит цена и как проходит разработка.',
       },
-      suitsFor: ['компаниям, которым нужны заявки из поиска и рекламы', 'специалистам и небольшим командам, которые продают услуги', 'тем, у кого сайт устарел, медленно работает или неудобен на телефоне'],
-      included: ['структура страниц и помощь с текстами', 'дизайн в стиле вашей компании', 'версия для телефона, планшета и компьютера', 'форма заявки или кнопка мессенджера', 'заголовки, описания и карта сайта для поисковиков', 'подключение домена и запуск'],
+      suitsFor: ['клиенты спрашивают, есть ли у вас сайт, а показать нечего', 'сайт есть, но он устарел, медленно открывается или неудобен на телефоне', 'вы готовы запустить рекламу, но вести людей пока некуда'],
+      included: ['понятная структура страниц и помощь с текстами', 'дизайн, в котором узнают именно вашу компанию', 'удобный просмотр на телефоне, планшете и компьютере', 'форма заявки или кнопка мессенджера, чтобы написать вам было просто', 'заголовки, описания и карта сайта, чтобы поисковики поняли, о чём вы', 'подключение домена и запуск, чтобы вам не разбираться в технике'],
       priceFactors: ['сколько страниц нужно и готовы ли тексты и фото', 'нужны ли несколько языков', 'нужен ли каталог или панель, чтобы менять содержимое самому', 'с какими системами сайт должен обмениваться данными'],
       faq: [
         { question: 'Что нужно от меня для начала?', answer: 'Достаточно рассказать, чем занимается компания и чего вы ждёте от сайта. Логотип, фото и примеры сайтов, которые вам нравятся, ускорят работу, но начать можно и без них.' },
@@ -24,15 +24,15 @@ export const website: Service = {
     },
     kk: {
       name: 'Сайт жасау',
-      title: 'Алматыда бизнеске арналған сайт',
-      lead: 'Компанияңыз туралы түсінікті айтатын, телефонда жылдам ашылатын және келушіні өтінім қалдыруға жетелейтін сайт жасаймын.',
-      summary: 'Лендинг, компания сайты немесе каталог: жылдам, телефонда ыңғайлы және іздеуге дайын.',
+      title: 'Алматыда сіз үшін жұмыс істейтін бизнес-сайт жасау',
+      lead: 'Компания туралы алғашқы әсер көбіне сайттан басталады. Клиент неге сізді таңдау керегін бірден түсініп, өтінімді оңай қалдыратын сайт жасаймын.',
+      summary: 'Компанияңызды ең жақсы қырынан көрсетіп, клиентке алғашқы қадам жасауға көмектеседі.',
       seo: {
         title: 'Алматыда сайтқа тапсырыс беру: лендинг, компания сайты — Айбек Сейтжан',
         description: 'Алматыда бизнеске арналған сайт жасау: лендинг, компания сайты немесе каталог. Жұмысқа не кіреді, баға неге байланысты және әзірлеу қалай өтеді.',
       },
-      suitsFor: ['іздеу мен жарнамадан өтінім алғысы келетін компанияларға', 'қызмет көрсететін мамандар мен шағын командаларға', 'сайты ескірген, баяу немесе телефонда ыңғайсыз болғандарға'],
-      included: ['беттердің құрылымы және мәтінге көмек', 'компанияңыздың стиліндегі дизайн', 'телефонға, планшетке және компьютерге арналған нұсқа', 'өтінім формасы немесе мессенджер батырмасы', 'іздеу жүйелеріне арналған тақырыптар, сипаттамалар және сайт картасы', 'доменді қосу және іске қосу'],
+      suitsFor: ['клиенттер сайтыңыз бар ма деп сұрайды, ал көрсететін ештеңе жоқ', 'сайт бар, бірақ ескірген, баяу ашылады немесе телефонда ыңғайсыз', 'жарнама қосуға дайынсыз, бірақ адамдарды бағыттайтын жер жоқ'],
+      included: ['беттердің түсінікті құрылымы және мәтінге көмек', 'дәл сіздің компанияңызды танытатын дизайн', 'телефонда, планшетте және компьютерде ыңғайлы көрініс', 'сізге оңай жазу үшін өтінім формасы немесе мессенджер батырмасы', 'іздеу жүйелері сізді түсінуі үшін тақырыптар, сипаттамалар және сайт картасы', 'техникасын ойламауыңыз үшін доменді қосу және іске қосу'],
       priceFactors: ['қанша бет керек, мәтіндер мен фотолар дайын ба', 'бірнеше тіл керек пе', 'каталог немесе мазмұнды өзіңіз өзгертетін панель керек пе', 'сайт қандай жүйелермен дерек алмасуы керек'],
       faq: [
         { question: 'Бастау үшін менен не керек?', answer: 'Компанияңыздың немен айналысатынын және сайттан не күтетініңізді айтып берсеңіз жеткілікті. Логотип, фотолар және ұнайтын сайттардың мысалдары жұмысты жылдамдатады, бірақ оларсыз да бастауға болады.' },
@@ -42,15 +42,15 @@ export const website: Service = {
     },
     en: {
       name: 'Website development',
-      title: 'A business website, built in Almaty',
-      lead: 'I build websites that explain your company clearly, open quickly on a phone and lead visitors to an enquiry.',
-      summary: 'A landing page, company website or catalogue: fast, comfortable on a phone and ready for search.',
+      title: 'A business website in Almaty that works for you',
+      lead: 'People often form their first impression of a company from its website. I will build yours so that customers quickly see why to choose you and can easily get in touch.',
+      summary: 'Shows your company at its best and helps customers take the first step.',
       seo: {
         title: 'Order a Business Website in Almaty — Aibek Seitzhan',
         description: 'Custom business websites in Almaty: landing pages, company sites and catalogues. What is included, what affects the price and how the work goes.',
       },
-      suitsFor: ['companies that want enquiries from search and advertising', 'specialists and small teams who sell services', 'anyone whose current site is outdated, slow or awkward on a phone'],
-      included: ['page structure and help with the copy', 'a design that matches your company’s style', 'layouts for phone, tablet and desktop', 'an enquiry form or messenger button', 'titles, descriptions and a sitemap for search engines', 'domain setup and launch'],
+      suitsFor: ['customers ask whether you have a website, and there is nothing to show', 'you have a site, but it is outdated, slow or awkward on a phone', 'you are ready to advertise, but have nowhere to send people'],
+      included: ['a clear page structure and help with the copy', 'a design people will recognise as yours', 'comfortable viewing on phone, tablet and desktop', 'an enquiry form or messenger button, so contacting you is easy', 'titles, descriptions and a sitemap, so search engines understand what you do', 'domain setup and launch, so you do not have to deal with the technical side'],
       priceFactors: ['how many pages you need, and whether text and photos are ready', 'whether you need several languages', 'whether you need a catalogue or a panel to edit content yourself', 'which systems the site has to exchange data with'],
       faq: [
         { question: 'What do you need from me to start?', answer: 'It is enough to tell me what your company does and what you expect from the site. A logo, photos and examples of sites you like will speed things up, but we can start without them.' },
