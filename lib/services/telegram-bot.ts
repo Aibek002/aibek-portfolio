@@ -2,6 +2,7 @@ import type { Service } from './types'
 
 export const telegramBot: Service = {
   slug: 'telegram-bot',
+  priceFrom: 80000,
   text: {
     ru: {
       name: 'Telegram-бот',

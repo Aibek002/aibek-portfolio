@@ -99,7 +99,7 @@ export const kk: Dictionary = {
     suitsFor: 'Бұл сізге таныс па?',
     included: 'Сіз не аласыз',
     priceTitle: 'Баға неге байланысты',
-    priceFrom: '{price} бастап',
+    priceFrom: '{price}-ден бастап',
     priceOnRequest: 'Бағасы міндетіңізге қарай',
     priceNote: 'Құны мен мерзімін жұмыс басталғанға дейін біліп, өзіңізге сай келе ме, соны асықпай шешесіз.',
     processTitle: 'Идеядан іске қосуға дейінгі жол',

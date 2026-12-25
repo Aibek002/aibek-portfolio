@@ -2,6 +2,7 @@ import type { Service } from './types'
 
 export const website: Service = {
   slug: 'website-development',
+  priceFrom: 150000,
   exampleProject: '04',
   text: {
     ru: {
