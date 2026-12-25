@@ -44,7 +44,7 @@ export const rootViewport: Viewport = {
   themeColor: '#020205',
 }
 
-/** The <html> shell shared by the Russian and the prefixed root layouts. */
+/** The <html> shell shared by the root layout and the 404 page. */
 export function RootDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
     <html
