@@ -67,11 +67,12 @@ export const en: Dictionary = {
     eyebrow: 'Aibek’s blog',
     title: 'Ideas, experience and notes on web development.',
     lead: 'Plain-language notes on websites, automation and digital products that help businesses grow.',
-    posts: [
-      { tag: 'Development', title: 'How to launch a web service from scratch without losing focus', excerpt: 'A practical look at the path from an idea and first screens to a stable product.', date: 'September 12, 2026', read: '6 min' },
-      { tag: 'Business', title: 'Automation that really saves time', excerpt: 'Where integrations, Telegram bots and clear digital processes help a business.', date: 'August 28, 2026', read: '4 min' },
-      { tag: 'Node.js', title: 'Why a fast backend starts with architecture', excerpt: 'On the basic decisions that make a project ready to grow.', date: 'August 7, 2026', read: '8 min' },
-    ],
+    minutes: 'min',
+    allPosts: 'All articles',
+    morePosts: 'Read next',
+    ctaTitle: 'Need a website or a Telegram bot?',
+    ctaText: 'Describe your task on Telegram and we will discuss what your business needs and where to start.',
+    ctaButton: 'Message me on Telegram',
   },
   resume: {
     eyebrow: 'Résumé',

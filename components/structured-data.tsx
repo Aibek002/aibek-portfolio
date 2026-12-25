@@ -1,5 +1,7 @@
 import { getDictionary } from '@/lib/i18n'
 import type { Locale } from '@/lib/locales'
+import { postPath } from '@/lib/posts'
+import type { Post } from '@/lib/posts/types'
 import { SITE_URL, absoluteUrl, previewImage } from '@/lib/site'
 
 const personId = `${SITE_URL}/#person`
@@ -54,12 +56,51 @@ function buildData(locale: Locale) {
   }
 }
 
-/** Tells search engines who runs the site and which services are offered. */
-export function StructuredData({ locale }: { locale: Locale }) {
+function JsonLd({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(buildData(locale)).replace(/</g, '\\u003c') }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+    />
+  )
+}
+
+/** Tells search engines who runs the site and which services are offered. */
+export function StructuredData({ locale }: { locale: Locale }) {
+  return <JsonLd data={buildData(locale)} />
+}
+
+/** Describes one article: its author, date and place in the blog. */
+export function PostStructuredData({ post, locale }: { post: Post; locale: Locale }) {
+  const { name, nav } = getDictionary(locale)
+  const { title, excerpt } = post.text[locale]
+  const url = absoluteUrl(locale, postPath(post.slug))
+  const crumbs = [
+    { name: nav.home, item: absoluteUrl(locale, '/') },
+    { name: nav.blog, item: absoluteUrl(locale, '/blog') },
+    { name: title, item: url },
+  ]
+  return (
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BlogPosting',
+            headline: title,
+            description: excerpt,
+            datePublished: post.date,
+            inLanguage: locale,
+            mainEntityOfPage: url,
+            image: previewImage(locale),
+            author: { '@type': 'Person', '@id': personId, name, url: absoluteUrl(locale, '/') },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+          },
+        ],
+      }}
     />
   )
 }

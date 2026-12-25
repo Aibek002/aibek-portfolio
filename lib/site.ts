@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { getDictionary } from './i18n'
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from './locales'
+import { postPath } from './posts'
+import type { Post } from './posts/types'
 
 export const SITE_URL = 'https://www.aswebtech.online'
 
@@ -26,21 +28,28 @@ export function languageUrls(path: string) {
   }
 }
 
+type PageSeo = {
+  path: string
+  title: string
+  description: string
+  /** Set for articles only. */
+  publishedTime?: string
+}
+
 /**
  * Search and link-preview tags for one page. `openGraph` is written out in full
  * because Next.js replaces it as a whole instead of merging it with the layout's.
  */
-export function pageMetadata(locale: Locale, page: PageKey): Metadata {
-  const { seo, siteName, previewAlt } = getDictionary(locale)
-  const { title, description } = seo[page]
-  const url = absoluteUrl(locale, PAGES[page])
+function buildMetadata(locale: Locale, { path, title, description, publishedTime }: PageSeo): Metadata {
+  const { name, siteName, previewAlt } = getDictionary(locale)
+  const url = absoluteUrl(locale, path)
   const images = [{ url: previewImage(locale), width: 1200, height: 630, alt: previewAlt }]
   return {
     title,
     description,
-    alternates: { canonical: url, languages: languageUrls(PAGES[page]) },
+    alternates: { canonical: url, languages: languageUrls(path) },
     openGraph: {
-      type: 'website',
+      ...(publishedTime ? { type: 'article', publishedTime, authors: [name] } : { type: 'website' }),
       locale: OG_LOCALES[locale],
       alternateLocale: LOCALES.filter((other) => other !== locale).map((other) => OG_LOCALES[other]),
       siteName,
@@ -51,4 +60,18 @@ export function pageMetadata(locale: Locale, page: PageKey): Metadata {
     },
     twitter: { card: 'summary_large_image', title, description, images },
   }
+}
+
+export function pageMetadata(locale: Locale, page: PageKey) {
+  return buildMetadata(locale, { path: PAGES[page], ...getDictionary(locale).seo[page] })
+}
+
+export function postMetadata(locale: Locale, post: Post) {
+  const { title, excerpt } = post.text[locale]
+  return buildMetadata(locale, {
+    path: postPath(post.slug),
+    title: `${title} — ${getDictionary(locale).name}`,
+    description: excerpt,
+    publishedTime: post.date,
+  })
 }
