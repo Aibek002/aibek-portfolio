@@ -6,7 +6,7 @@ import { CircleCheck, Send, X } from 'lucide-react'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { NavText } from '@/lib/i18n'
 import type { Locale } from '@/lib/locales'
-import { invalidFields, ORDER_LIMITS, type Order, type OrderField } from '@/lib/order'
+import { invalidFields, ORDER_LIMITS, OTHER_SERVICE, type Order, type OrderField } from '@/lib/order'
 
 type OrderText = NavText['order']
 
@@ -47,8 +47,9 @@ function OrderForm({ locale, text }: { locale: Locale; text: OrderText }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const [invalid, setInvalid] = useState<OrderField[]>([])
   const [telegramText, setTelegramText] = useState('')
-  const errors = { name: text.nameError, contact: text.contactError, message: text.messageError }
+  const errors = { name: text.nameError, contact: text.contactError, customService: text.customServiceError, message: text.messageError }
   const currentService = text.services.find(({ slug }) => pathname.endsWith(`/${slug}`))?.slug ?? ''
+  const [service, setService] = useState(currentService)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -56,7 +57,13 @@ function OrderForm({ locale, text }: { locale: Locale; text: OrderText }) {
     const form = event.currentTarget
     const data = new FormData(form)
     const value = (key: string) => String(data.get(key) ?? '').trim()
-    const order: Order = { name: value('name'), contact: value('contact'), service: value('service'), message: value('message') }
+    const order: Order = {
+      name: value('name'),
+      contact: value('contact'),
+      service,
+      customService: value('customService'),
+      message: value('message'),
+    }
 
     const fields = invalidFields(order)
     setInvalid(fields)
@@ -71,8 +78,8 @@ function OrderForm({ locale, text }: { locale: Locale; text: OrderText }) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...order, locale, website: value('website') }),
     }).then((response) => response.ok, () => false)
-    const service = text.services.find(({ slug }) => slug === order.service)?.name
-    setTelegramText([service, order.message].filter(Boolean).join('\n'))
+    const serviceName = order.customService || text.services.find(({ slug }) => slug === service)?.name
+    setTelegramText([serviceName, order.message].filter(Boolean).join('\n'))
     setStatus(sent ? 'sent' : 'failed')
   }
 
@@ -122,13 +129,27 @@ function OrderForm({ locale, text }: { locale: Locale; text: OrderText }) {
         </div>
         <div>
           <label htmlFor="order-service" className="mb-1.5 block text-sm text-white/80">{text.service}</label>
-          <select id="order-service" name="service" defaultValue={currentService} className={`${CONTROL} h-11 [&>option]:bg-[#0b0c16]`}>
+          <select
+            id="order-service"
+            name="service"
+            value={service}
+            onChange={(event) => setService(event.target.value)}
+            className={`${CONTROL} h-11 [&>option]:bg-[#0b0c16]`}
+          >
             <option value="">{text.serviceUnknown}</option>
             {text.services.map(({ slug, name }) => (
               <option key={slug} value={slug}>{name}</option>
             ))}
+            <option value={OTHER_SERVICE}>{text.serviceOther}</option>
           </select>
         </div>
+        {service === OTHER_SERVICE && (
+          <div>
+            <label htmlFor="order-customService" className="mb-1.5 block text-sm text-white/80">{text.customService}</label>
+            <input {...field('customService')} placeholder={text.customServiceHint} className={`${CONTROL} h-11`} />
+            {error('customService')}
+          </div>
+        )}
         <div>
           <label htmlFor="order-message" className="mb-1.5 block text-sm text-white/80">{text.message}</label>
           <textarea {...field('message')} rows={4} placeholder={text.messageHint} className={`${CONTROL} resize-y py-2.5`} />

@@ -1,5 +1,5 @@
 import { LOCALES } from '@/lib/locales'
-import { invalidFields, type Order } from '@/lib/order'
+import { invalidFields, OTHER_SERVICE, type Order } from '@/lib/order'
 import { getService } from '@/lib/services'
 
 const WINDOW_MS = 10 * 60 * 1000
@@ -36,7 +36,13 @@ export async function POST(request: Request) {
   // People do not see this field, so only a bot fills it in.
   if (text('website')) return Response.json({ ok: true })
 
-  const order: Order = { name: text('name'), contact: text('contact'), service: text('service'), message: text('message') }
+  const order: Order = {
+    name: text('name'),
+    contact: text('contact'),
+    service: text('service'),
+    customService: text('customService'),
+    message: text('message'),
+  }
   if (invalidFields(order).length) return fail('invalid', 400)
 
   const token = process.env.TELEGRAM_BOT_TOKEN
@@ -50,12 +56,14 @@ export async function POST(request: Request) {
   if (isTooFrequent(ip)) return fail('too-many', 429)
 
   const locale = text('locale')
+  const service =
+    order.service === OTHER_SERVICE ? `другое — ${order.customService}` : getService(order.service)?.text.ru.name
   const message = [
     'Новая заявка с сайта',
     '',
     `Имя: ${order.name}`,
     `Контакт: ${order.contact}`,
-    `Услуга: ${getService(order.service)?.text.ru.name ?? 'не выбрана'}`,
+    `Услуга: ${service ?? 'не выбрана'}`,
     `Язык: ${LOCALES.find((known) => known === locale) ?? 'неизвестно'}`,
     '',
     order.message,
